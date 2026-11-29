@@ -884,6 +884,11 @@ python3 -m http.server 8000</code>
             renderLoans(loans, books);
         }
 
+        // Book and student text comes from Excel files, AI output or typing: never treat it as HTML.
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
         async function renderCatalog(allBooks = null) {
             const books = allBooks || await getBooks();
             const search = document.getElementById('catalogSearchInput').value.toLowerCase().trim();
@@ -891,9 +896,9 @@ python3 -m http.server 8000</code>
             const empty = document.getElementById('catalogEmptyState');
 
             const filtered = books.filter(b => 
-                b.title.toLowerCase().includes(search) || 
-                b.author.toLowerCase().includes(search) || 
-                (b.genre && b.genre.toLowerCase().includes(search))
+                String(b.title).toLowerCase().includes(search) || 
+                String(b.author).toLowerCase().includes(search) || 
+                (b.genre && String(b.genre).toLowerCase().includes(search))
             );
 
             container.innerHTML = '';
@@ -913,15 +918,15 @@ python3 -m http.server 8000</code>
                             <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${isAvailable ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'}">
                                 ${isAvailable ? 'Available' : 'Loaned Out'}
                             </span>
-                            <span class="text-[10px] text-slate-400 font-mono">${book.genre || 'General'}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(book.genre || 'General')}</span>
                         </div>
-                        <h4 class="text-base font-bold text-white mb-1 leading-tight">${book.title}</h4>
-                        <p class="text-xs text-slate-400 mb-3 italic">by ${book.author}</p>
-                        ${book.summary ? `<p class="text-xs text-slate-300 line-clamp-3 mb-4 leading-relaxed">${book.summary}</p>` : ''}
+                        <h4 class="text-base font-bold text-white mb-1 leading-tight">${escapeHtml(book.title)}</h4>
+                        <p class="text-xs text-slate-400 mb-3 italic">by ${escapeHtml(book.author)}</p>
+                        ${book.summary ? `<p class="text-xs text-slate-300 line-clamp-3 mb-4 leading-relaxed">${escapeHtml(book.summary)}</p>` : ''}
                     </div>
                     <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
                         ${isAvailable 
-                            ? `<button onclick="openLoanModal('${book.id}', '${escapeQuotes(book.title)}')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500 hover:text-black font-extrabold text-xs transition-colors">Check Out</button>`
+                            ? `<button data-title="${escapeHtml(book.title)}" onclick="openLoanModal('${book.id}', this.dataset.title)" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500 hover:text-black font-extrabold text-xs transition-colors">Check Out</button>`
                             : `<button onclick="returnBook('${book.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-black font-extrabold text-xs transition-colors">Return</button>`
                         }
                         <button onclick="deleteBook('${book.id}')" class="p-1.5 text-slate-500 hover:text-rose-400 rounded-lg transition-colors" title="Delete Book">
@@ -954,11 +959,11 @@ python3 -m http.server 8000</code>
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-white/[0.02] transition-colors';
                 tr.innerHTML = `
-                    <td class="p-4 font-bold text-white">${book.title}</td>
-                    <td class="p-4 text-cyan-300 font-bold">${loan.student_name}</td>
-                    <td class="p-4 text-slate-400">${loan.student_id}</td>
-                    <td class="p-4 text-slate-400">${loan.loan_date}</td>
-                    <td class="p-4 font-mono ${isOverdue ? 'text-rose-400 font-bold' : 'text-slate-300'}">${loan.due_date}</td>
+                    <td class="p-4 font-bold text-white">${escapeHtml(book.title)}</td>
+                    <td class="p-4 text-cyan-300 font-bold">${escapeHtml(loan.student_name)}</td>
+                    <td class="p-4 text-slate-400">${escapeHtml(loan.student_id)}</td>
+                    <td class="p-4 text-slate-400">${escapeHtml(loan.loan_date)}</td>
+                    <td class="p-4 font-mono ${isOverdue ? 'text-rose-400 font-bold' : 'text-slate-300'}">${escapeHtml(loan.due_date)}</td>
                     <td class="p-4">
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isOverdue ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-cyan-500/10 text-cyan-400'}">
                             ${isOverdue ? 'OVERDUE' : 'Active'}
@@ -1358,9 +1363,6 @@ Do NOT include markdown fences, code blocks, or text outside the JSON.`
             document.getElementById('scannerSection').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function escapeQuotes(str) {
-            return (str || '').replace(/'/g, "\\'");
-        }
 
         // Seed Initial Starter Books if Database is completely empty
         async function seedStarterCatalog() {
