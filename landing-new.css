@@ -587,7 +587,7 @@
     font-family: var(--font-heading);
     font-size: 3.5rem;
     font-weight: 800;
-    color: rgba(34, 211, 238, 0.15);
+    color: rgba(34, 211, 238, 0.72);
     line-height: 1;
     margin-bottom: 1rem;
 }

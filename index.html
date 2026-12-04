@@ -58,11 +58,15 @@
     <meta name="twitter:image" content="https://officeaimhq.netlify.app/images/hero.webp">
 
     <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preload" as="image" href="images/module1_hero.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    </noscript>
     <link rel="stylesheet" href="styles.css?v=2.5">
     <link rel="stylesheet" href="landing-new.css">
     <link rel="stylesheet" href="gems-page.css">
@@ -248,6 +252,7 @@
     </nav>
     <!-- NAV:END -->
 
+    <main>
     <!-- ===== HERO SECTION v2 ===== -->
     <section class="hero-v2" id="hero">
         <div class="hero-v2-bg">
@@ -261,7 +266,7 @@
                         <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
                         <span class="hub-preview-url">officeaimhq.netlify.app/hub</span>
                     </div>
-                    <img src="images/module1_hero.png" alt="OfficeAIM Agent Command Deck" class="hub-preview-img" width="640" height="640">
+                    <img src="images/module1_hero.webp" alt="OfficeAIM Agent Command Deck" class="hub-preview-img" width="640" height="640" fetchpriority="high" decoding="async">
                     <div class="hub-preview-overlay">
                         <div class="hub-stat"><span>19</span><em>Agents</em></div>
                         <div class="hub-stat"><span>100%</span><em>Free</em></div>
@@ -341,7 +346,7 @@
                     style="grid-column: span 1; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="font-size: 0.7rem; letter-spacing: 2px;">Standalone studio</div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">Prompt Generator</h4>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">Prompt Generator</h3>
                         <p style="font-size:0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                             Calibrate high-precision, parameter-driven system prompts, emails, and technical workflows with zero subscriptions.
                         </p>
@@ -358,7 +363,7 @@
                     style="grid-column: span 1; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="font-size: 0.7rem; letter-spacing: 2px;">Ready to install</div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">26 AI agent skills</h4>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">26 AI agent skills</h3>
                         <p style="font-size:0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                             Copy complete, battle-tested system instructions directly into your favorite LLM (ChatGPT, Claude, Gemini, Perplexity, or local models) instantly.
                         </p>
@@ -375,7 +380,7 @@
                     style="grid-column: span 1; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(6,182,212,0.3) !important; box-shadow: 0 0 25px rgba(6,182,212,0.08);">
                     <div>
                         <div class="section-label" style="font-size: 0.7rem; letter-spacing: 2px; color: var(--accent-secondary);">Workspace</div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 0.35rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">Web Blueprint Studio</h4>
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.35rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">Web Blueprint Studio</h3>
                         <p style="font-size: 0.8rem; color: var(--accent-secondary); font-weight: 700; margin-bottom: 0.75rem;">Full-stack Jamstack blueprint compiler &amp; AI system designer.</p>
                         <p style="font-size:0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                             Compile first-turn production prompts, Supabase PostgreSQL + RLS schemas, Git/DNS launch playbooks, and custom vector SVG logos.
@@ -393,7 +398,7 @@
                     style="grid-column: span 1; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="font-size: 0.7rem; letter-spacing: 2px;">Automation</div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">n8n automation vault</h4>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">n8n automation vault</h3>
                         <p style="font-size:0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                             98 ready-to-import workflows.
                         </p>
@@ -410,7 +415,7 @@
                     style="grid-column: span 1; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="font-size: 0.7rem; letter-spacing: 2px;">Browser utility</div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">AI QR generator</h4>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">AI QR generator</h3>
                         <p style="font-size:0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                             Branded QR codes, generated in your browser.
                         </p>
@@ -427,7 +432,7 @@
                     style="grid-column: span 1; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="font-size: 0.7rem; letter-spacing: 2px;">Starter pack</div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">Free stack kit</h4>
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.35rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">Free stack kit</h3>
                         <p style="font-size:0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
                             A zero-cost tech stack with a setup guide.
                         </p>
@@ -457,9 +462,8 @@
                 <!-- Gema -->
                 <a href="#waitlist" onclick="if(window.openCampusWaitlistModal){event.preventDefault();window.openCampusWaitlistModal();}" data-campus-gate="true" class="bento-card bento-item-half">
                     <div class="agent-avatar-wrap" style="margin-bottom: 1.5rem;">
-                        <img src="https://lh3.googleusercontent.com/d/1qVeSx1suf01TU01h_SGecwfbieBrotw6" alt="Gema"
-                            referrerpolicy="no-referrer"
-                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="640" height="640" loading="lazy">
+                        <img src="images/agents/gema.webp" alt="Gema"
+                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="320" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="agent-tag free" style="align-self: flex-start;">FREE</div>
                     <div class="agent-info">
@@ -477,9 +481,9 @@
                 <!-- Behavioral Psychologist -->
                 <a href="#waitlist" onclick="if(window.openCampusWaitlistModal){event.preventDefault();window.openCampusWaitlistModal();}" data-campus-gate="true" class="bento-card bento-item-half featured-bento">
                     <div class="agent-avatar-wrap" style="margin-bottom: 1.5rem;">
-                        <img src="https://lh3.googleusercontent.com/d/1dwtTpaggtlN_a5zEMfrNFiV4889fgzpE"
-                            alt="Behavioral Psych" referrerpolicy="no-referrer"
-                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="640" height="640" loading="lazy">
+                        <img src="images/agents/behavioral-psych.webp"
+                            alt="Behavioral Psych"
+                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="320" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="agent-tag featured-free" style="align-self: flex-start;">FREE · FEATURED</div>
                     <div class="agent-info">
@@ -497,9 +501,9 @@
                 <!-- Community Builder -->
                 <a href="#waitlist" onclick="if(window.openCampusWaitlistModal){event.preventDefault();window.openCampusWaitlistModal();}" data-campus-gate="true" class="bento-card bento-item-half">
                     <div class="agent-avatar-wrap" style="margin-bottom: 1.5rem;">
-                        <img src="https://lh3.googleusercontent.com/d/1U3cGohwRtl76_0QfeiiZEkRgPRq9JorK"
-                            alt="Community Builder" referrerpolicy="no-referrer"
-                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="640" height="640" loading="lazy">
+                        <img src="images/agents/community-builder.webp"
+                            alt="Community Builder"
+                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="320" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="agent-tag free" style="align-self: flex-start;">FREE</div>
                     <div class="agent-info">
@@ -516,9 +520,9 @@
                 <!-- Quality Checker -->
                 <a href="#waitlist" onclick="if(window.openCampusWaitlistModal){event.preventDefault();window.openCampusWaitlistModal();}" data-campus-gate="true" class="bento-card bento-item-half">
                     <div class="agent-avatar-wrap" style="margin-bottom: 1.5rem;">
-                        <img src="https://lh3.googleusercontent.com/d/1m1enxP1y7kj1VzWvO8VI7gXZHkxxek8c"
-                            alt="Quality Checker" referrerpolicy="no-referrer"
-                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="640" height="640" loading="lazy">
+                        <img src="images/agents/quality-checker.webp"
+                            alt="Quality Checker"
+                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="320" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="agent-tag free" style="align-self: flex-start;">FREE</div>
                     <div class="agent-info">
@@ -535,9 +539,9 @@
                 <!-- SEO Master -->
                 <a href="#waitlist" onclick="if(window.openCampusWaitlistModal){event.preventDefault();window.openCampusWaitlistModal();}" data-campus-gate="true" class="bento-card bento-item-half">
                     <div class="agent-avatar-wrap" style="margin-bottom: 1.5rem;">
-                        <img src="https://lh3.googleusercontent.com/d/1mUtk1oaHnHMoPJdXERRiW_aftebtbu0B"
-                            alt="SEO Master" referrerpolicy="no-referrer"
-                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="640" height="640" loading="lazy">
+                        <img src="images/agents/seo-master.webp"
+                            alt="SEO Master"
+                            style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid rgba(34,211,238,0.3);" width="320" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="agent-tag free" style="align-self: flex-start;">FREE</div>
                     <div class="agent-info">
@@ -624,7 +628,7 @@
                 <div class="bento-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="color: #ef4444; font-size: 0.7rem;">VIDEO BREAKDOWNS &amp; TUTORIALS</div>
-                        <h4 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">YouTube Channel</h4>
+                        <h3 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">YouTube Channel</h3>
                         <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
                             Deep-dive video walkthroughs on building autonomous agent pipelines, Gemini Vision trackers, and decoupled Jamstack systems.
                         </p>
@@ -638,7 +642,7 @@
                 <div class="bento-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="color: #e1306c; font-size: 0.7rem;">DAILY MICRO-INSIGHTS</div>
-                        <h4 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Instagram Feed</h4>
+                        <h3 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Instagram Feed</h3>
                         <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
                             Visual carousels, prompt teardowns, AI news summaries, and day-to-day experimentation with emerging LLMs.
                         </p>
@@ -652,7 +656,7 @@
                 <div class="bento-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="color: #0ea5e9; font-size: 0.7rem;">PROFESSIONAL NETWORK</div>
-                        <h4 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">LinkedIn Enterprise</h4>
+                        <h3 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">LinkedIn Enterprise</h3>
                         <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
                             Technical architecture write-ups, AI market analysis, and open conversations with engineers, founders, and students.
                         </p>
@@ -666,7 +670,7 @@
                 <div class="bento-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="color: #3b82f6; font-size: 0.7rem;">PEER LEARNING</div>
-                        <h4 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Facebook Community</h4>
+                        <h3 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Facebook Community</h3>
                         <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
                             Exchange prompts, ask troubleshooting questions about tools, and collaborate with other builders using our free stack.
                         </p>
@@ -680,7 +684,7 @@
                 <div class="bento-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div class="section-label" style="color: var(--accent-secondary); font-size: 0.7rem;">STUDENT FEEDBACK</div>
-                        <h4 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Campus Queue &amp; Wishlist</h4>
+                        <h3 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Campus Queue &amp; Wishlist</h3>
                         <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
                             Request new free tools, suggest course topics, or share your project results directly with the development team.
                         </p>
@@ -694,7 +698,7 @@
                 <div class="bento-card featured-bento" style="display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(34,211,238,0.3) !important;">
                     <div>
                         <div class="section-label" style="color: var(--accent-secondary); font-size: 0.7rem;">DIRECT DOWNLOADS</div>
-                        <h4 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Free Stack Kit</h4>
+                        <h3 style="color: white; margin: 0.5rem 0 0.75rem; font-size: 1.25rem;">Free Stack Kit</h3>
                         <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6;">
                             Instant access to the Master Guide (.md), Antigravity agent skills pack on Google Drive, and YouTube video tutorials.
                         </p>
@@ -719,22 +723,22 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; text-align: left;">
                 <div style="background: rgba(13, 19, 33, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.75rem;">
                     <div style="font-size: 1.75rem; margin-bottom: 0.75rem;">⚡</div>
-                    <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Open Innovation, Zero Subscriptions</h4>
+                    <h3 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Open Innovation, Zero Subscriptions</h3>
                     <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.6;">We engineer single-file tools using client-side libraries for unlimited usage with zero hidden fees.</p>
                 </div>
                 <div style="background: rgba(13, 19, 33, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.75rem;">
                     <div style="font-size: 1.75rem; margin-bottom: 0.75rem;">🛠️</div>
-                    <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Learn by Deconstruction</h4>
+                    <h3 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Learn by Deconstruction</h3>
                     <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.6;">We give you exact prompts and blueprints to replicate and host your own versions in under 5 minutes.</p>
                 </div>
                 <div style="background: rgba(13, 19, 33, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.75rem;">
                     <div style="font-size: 1.75rem; margin-bottom: 0.75rem;">🔒</div>
-                    <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Data Sovereignty First</h4>
+                    <h3 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Data Sovereignty First</h3>
                     <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.6;">Our tools run in your browser without holding data hostage or gating features.</p>
                 </div>
                 <div style="background: rgba(13, 19, 33, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1.75rem;">
                     <div style="font-size: 1.75rem; margin-bottom: 0.75rem;">🤝</div>
-                    <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Community-Driven Growth</h4>
+                    <h3 style="color: white; margin-bottom: 0.5rem; font-size: 1.15rem;">Community-Driven Growth</h3>
                     <p style="color: #94A3B8; font-size: 0.88rem; line-height: 1.6;">Your shares, follows, and subscriptions keep this lab alive and evolving.</p>
                 </div>
             </div>
@@ -770,6 +774,7 @@
             </a>
         </div>
     </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
     <!-- FOOTER:START -->
@@ -788,7 +793,7 @@
                 </div>
                 <div class="footer-links">
                     <div class="footer-column">
-                        <h4>Tools</h4>
+                        <h3>Tools</h3>
                         <ul>
                             <li><a href="prompt-generator.html">Prompt generator</a></li>
                             <li><a href="skills.html">AI skills</a></li>
@@ -801,7 +806,7 @@
                         </ul>
                     </div>
                     <div class="footer-column">
-                        <h4>Learn &amp; campus</h4>
+                        <h3>Learn &amp; campus</h3>
                         <ul>
                             <li><a href="learn.html">Learning paths</a></li>
                             <li><a href="learn/prompts.html">Prompt vault</a></li>
@@ -814,7 +819,7 @@
                         </ul>
                     </div>
                     <div class="footer-column">
-                        <h4>Connect</h4>
+                        <h3>Connect</h3>
                         <ul>
                             <li><a href="https://www.instagram.com/office.aim/" target="_blank" rel="noopener">Instagram</a></li>
                             <li><a href="https://www.youtube.com/@Aimora-Officeaim" target="_blank" rel="noopener">YouTube</a></li>
@@ -861,8 +866,8 @@
 
     
     
-    <!-- Global Mascot Widget Injection -->
-    <iframe id="mascot-widget" src="/hub/widget"
+    <!-- Global Mascot Widget Injection (deferred post-load to protect LCP/TBT) -->
+    <iframe id="mascot-widget" title="AIM AI Assistant" loading="lazy"
         style="position: fixed; bottom: 0; right: 0; border: none; z-index: 2147483647; background: transparent; width: 300px; height: 200px; transition: all 0.3s ease-in-out; pointer-events: auto;"
         allowtransparency="true" allow="microphone"></iframe>
 
@@ -888,31 +893,40 @@
             widgetIframe.src = baseUrl + '/hub/widget?context=' + contextStr;
         };
 
-        if (isLocal) {
-            // Dynamically discover which port is serving the Vite app (5173, 5174, 5175)
-            const ports = [5173, 5174, 5175];
-            let detected = false;
-            
-            Promise.any(ports.map(port => 
-                fetch(`http://localhost:${port}/hub/logo_officeaim.png`)
-                    .then(res => {
-                        if (!res.ok) throw new Error("Not our server");
-                        if (!detected) {
-                            detected = true;
-                            activeViteUrl = `http://localhost:${port}`;
-                            updateLinks(activeViteUrl);
-                            console.log("[Mascot Port Auto-Discovery]: Connected to active dev server on port", port);
-                        }
-                    })
-            )).catch(() => {
-                // absolute fallback
-                updateLinks(activeViteUrl);
-            });
-        } else {
-            // In production or non-local, use relative paths
-            widgetIframe.src = '/hub/widget?context=' + contextStr;
-            // Links are already relative: /hub/vlog-news
-        }
+        const loadMascotWidget = () => {
+            if (isLocal) {
+                // Dynamically discover which port is serving the Vite app (5173, 5174, 5175)
+                const ports = [5173, 5174, 5175];
+                let detected = false;
+                
+                Promise.any(ports.map(port => 
+                    fetch(`http://localhost:${port}/hub/logo_officeaim.png`)
+                        .then(res => {
+                            if (!res.ok) throw new Error("Not our server");
+                            if (!detected) {
+                                detected = true;
+                                activeViteUrl = `http://localhost:${port}`;
+                                updateLinks(activeViteUrl);
+                                console.log("[Mascot Port Auto-Discovery]: Connected to active dev server on port", port);
+                            }
+                        })
+                )).catch(() => {
+                    // absolute fallback
+                    updateLinks(activeViteUrl);
+                });
+            } else {
+                // In production or non-local, use relative paths
+                widgetIframe.src = '/hub/widget?context=' + contextStr;
+            }
+        };
+
+        window.addEventListener('load', () => {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(loadMascotWidget, { timeout: 2500 });
+            } else {
+                setTimeout(loadMascotWidget, 1500);
+            }
+        });
 
         window.addEventListener('message', (event) => {
             if (event.data && event.data.type === 'mascot-toggle') {
