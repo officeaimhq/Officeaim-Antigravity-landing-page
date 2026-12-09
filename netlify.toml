@@ -57,6 +57,16 @@
   status = 200
 
 [[redirects]]
+  from = "/rss.xml"
+  to = "/.netlify/functions/news-rss"
+  status = 200
+
+[[redirects]]
+  from = "/news/rss.xml"
+  to = "/.netlify/functions/news-rss"
+  status = 200
+
+[[redirects]]
   from = "/skills"
   to = "/skills.html"
   status = 200

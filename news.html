@@ -8,6 +8,7 @@
     <meta name="description"
         content="Stay updated with the latest news, autonomous workflows, research releases, and telemetry from the OfficeAIM open educational lab.">
     <link rel="canonical" href="https://officeaimhq.netlify.app/news.html" />
+    <link rel="alternate" type="application/rss+xml" title="OfficeAIM Newsroom RSS Feed" href="https://officeaimhq.netlify.app/rss.xml" />
 
     <!-- Open Graph / WhatsApp Share Preview -->
     <meta property="og:type" content="website">
@@ -511,9 +512,15 @@
             <p class="hero-v2-subtitle" style="margin: 0 auto 24px; max-width: 600px;">
                 Stay updated with the latest AI trends, platform updates, and strategic insights directly from our engineering and marketing teams.
             </p>
-            <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-primary); background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.25); padding: 6px 14px; border-radius: 20px; margin-bottom: 40px;">
-                <span class="live-pulse-dot"></span>
-                <span>Live Supabase Telemetry • <span id="newsVerifiedCount">8</span> Verified Dispatches</span>
+            <div style="display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 40px;">
+                <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-primary); background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.25); padding: 6px 14px; border-radius: 20px;">
+                    <span class="live-pulse-dot"></span>
+                    <span>Live Supabase Telemetry • <span id="newsVerifiedCount">8</span> Verified Dispatches</span>
+                </div>
+                <a href="/rss.xml" target="_blank" rel="noopener" title="Subscribe or connect via RSS 2.0 feed" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #ff9800; background: rgba(255, 152, 0, 0.1); border: 1px solid rgba(255, 152, 0, 0.35); padding: 6px 14px; border-radius: 20px; text-decoration: none; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(255, 152, 0, 0.2)'" onmouseout="this.style.background='rgba(255, 152, 0, 0.1)'">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+                    <span>RSS feed</span>
+                </a>
             </div>
         </div>
     </section>
@@ -1589,6 +1596,12 @@
                     renderNewsCards(data);
                     const countBadge = document.getElementById('newsVerifiedCount');
                     if (countBadge) countBadge.textContent = data.length;
+
+                    const targetArticleId = new URLSearchParams(window.location.search).get('article');
+                    if (targetArticleId) {
+                        const matchIdx = data.findIndex(item => String(item.id) === targetArticleId);
+                        if (matchIdx !== -1) openArticleModal(matchIdx);
+                    }
                 }
             } catch (err) {
                 console.warn('Could not load dynamic Supabase news, keeping static fallback:', err);
