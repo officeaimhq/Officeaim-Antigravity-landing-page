@@ -1219,6 +1219,226 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ============================================================
+// 13b) MEET THE TEAM — AGENT CIRCULAR INTRO VIDEOS
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('#agents [data-agent-video]');
+    if (!cards.length) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const players = [];
+
+    const stopAllOthers = (current) => {
+        players.forEach((p) => {
+            if (p !== current) p.stop();
+        });
+    };
+
+    cards.forEach((card) => {
+        const videoSrc = (card.getAttribute('data-agent-video') || '').trim();
+        const posterSrc = (card.getAttribute('data-agent-poster') || '').trim();
+        const avatarWrap = card.querySelector('.agent-avatar-wrap');
+        const img = avatarWrap ? avatarWrap.querySelector('img') : null;
+        if (!videoSrc || !avatarWrap || !img) return;
+
+        const nameEl = card.querySelector('.agent-info h3') || card.querySelector('h3');
+        const agentName = nameEl ? nameEl.textContent.trim() : 'Agent';
+
+        avatarWrap.classList.add('has-intro-video');
+        if (!avatarWrap.getAttribute('role')) avatarWrap.setAttribute('role', 'button');
+        if (!avatarWrap.hasAttribute('tabindex')) avatarWrap.setAttribute('tabindex', '0');
+        if (!avatarWrap.getAttribute('aria-label')) {
+            avatarWrap.setAttribute('aria-label', `Play ${agentName}'s introduction`);
+        }
+        avatarWrap.setAttribute('aria-pressed', 'false');
+
+        // Wrap existing <img> and <video> inside circular clipped container
+        const circle = document.createElement('div');
+        circle.className = 'agent-avatar-circle';
+        img.parentNode.insertBefore(circle, img);
+        circle.appendChild(img);
+
+        const video = document.createElement('video');
+        video.className = 'agent-intro-video';
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('muted', '');
+        video.preload = 'none';
+        if (posterSrc) video.poster = posterSrc;
+        const customPos = (card.getAttribute('data-agent-video-pos') || '').trim();
+        const customScale = (card.getAttribute('data-agent-video-scale') || '').trim();
+        const customOrigin = (card.getAttribute('data-agent-video-origin') || '').trim();
+        if (customPos) video.style.setProperty('--agent-video-pos', customPos);
+        if (customScale) video.style.setProperty('--agent-video-scale', customScale);
+        if (customOrigin) video.style.setProperty('--agent-video-origin', customOrigin);
+        video.src = videoSrc;
+        circle.appendChild(video);
+
+        // Speaker badge in bottom-right corner of the avatar circle
+        const badge = document.createElement('span');
+        badge.className = 'agent-audio-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = `
+            <svg class="icon-sound-off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg class="icon-sound-on" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+        `;
+        avatarWrap.appendChild(badge);
+
+        let failed = false;
+        let lastPointerType = 'mouse';
+        let recentPointerDown = false;
+
+        const updateVisualState = (playing, unmuted) => {
+            avatarWrap.classList.toggle('is-playing', playing);
+            avatarWrap.classList.toggle('is-unmuted', playing && unmuted);
+            avatarWrap.setAttribute('aria-pressed', playing && unmuted ? 'true' : 'false');
+        };
+
+        const ensureLoaded = () => {
+            if (video.preload !== 'auto') {
+                video.preload = 'auto';
+                video.load();
+            }
+        };
+
+        const playMuted = () => {
+            if (failed) return;
+            ensureLoaded();
+            video.muted = true;
+            const p = video.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => {
+                    if (!failed) updateVisualState(true, false);
+                }).catch(() => {
+                    // Autoplay blocked or aborted: keep photo silently
+                });
+            } else {
+                updateVisualState(true, false);
+            }
+        };
+
+        const playWithSound = () => {
+            if (failed) return;
+            stopAllOthers(controller);
+            ensureLoaded();
+            video.muted = false;
+            try {
+                video.currentTime = 0;
+            } catch (_) {
+                // Ignore if metadata not loaded yet
+            }
+            const p = video.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => {
+                    if (!failed) updateVisualState(true, true);
+                }).catch(() => {
+                    // Fallback to muted playback if sound blocked
+                    video.muted = true;
+                    video.play().then(() => {
+                        if (!failed) updateVisualState(true, false);
+                    }).catch(() => {});
+                });
+            } else {
+                updateVisualState(true, true);
+            }
+        };
+
+        const stop = () => {
+            video.pause();
+            try {
+                video.currentTime = 0;
+            } catch (_) {
+                // Ignore if not seekable yet
+            }
+            video.muted = true;
+            updateVisualState(false, false);
+        };
+
+        const controller = { stop };
+        players.push(controller);
+
+        video.addEventListener('error', () => {
+            failed = true;
+            video.style.display = 'none';
+            badge.style.display = 'none';
+            updateVisualState(false, false);
+        });
+
+        avatarWrap.addEventListener('pointerdown', (e) => {
+            lastPointerType = e.pointerType || 'mouse';
+            recentPointerDown = true;
+            setTimeout(() => { recentPointerDown = false; }, 300);
+        });
+
+        avatarWrap.addEventListener('pointerenter', (e) => {
+            if (failed || e.pointerType !== 'mouse' || reducedMotionQuery.matches) return;
+            if (!video.paused && !video.muted) return;
+            playMuted();
+        });
+
+        avatarWrap.addEventListener('pointerleave', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            stop();
+        });
+
+        const handleToggleAction = (isTouch) => {
+            if (failed) return;
+            if (isTouch) {
+                if (!video.paused) {
+                    stop();
+                } else {
+                    playWithSound();
+                }
+                return;
+            }
+
+            // Mouse / keyboard click: start with sound from 0, or mute if already unmuted
+            if (!video.paused && !video.muted) {
+                video.muted = true;
+                updateVisualState(true, false);
+            } else {
+                playWithSound();
+            }
+        };
+
+        avatarWrap.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isTouch = lastPointerType === 'touch' || lastPointerType === 'pen';
+            handleToggleAction(isTouch);
+        });
+
+        avatarWrap.addEventListener('focus', () => {
+            if (failed || recentPointerDown || reducedMotionQuery.matches) return;
+            if (video.paused) playMuted();
+        });
+
+        avatarWrap.addEventListener('blur', () => {
+            stop();
+        });
+
+        avatarWrap.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                handleToggleAction(false);
+            }
+        });
+    });
+});
+
+// ============================================================
 // 14) GLOBAL PROMPT COPY HELPER
 // ============================================================
 window.copyPrompt = function (elementId, btn) {
